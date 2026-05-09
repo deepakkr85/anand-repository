@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0a0908;
+    --grain-opacity: 0.04;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: #f5f1ea;
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ff4d1f;
+    color: #0a0908;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0908;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2522;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff4d1f;
+  }
+}
+
+@layer components {
+  /* Grain overlay — gives the dark base a tactile, paper-like quality */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='1'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* Hairline border helper */
+  .hairline {
+    box-shadow: inset 0 0 0 1px rgba(245, 241, 234, 0.08);
+  }
+
+  /* Section eyebrow tag — small mono caps with a bullet */
+  .eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c89265;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #ff4d1f;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff4d1f;
+  }
+
+  /* Display heading style */
+  .display {
+    font-family: var(--font-display), serif;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
+  /* Diagonal pinstripe divider — recalls technical drawings / hatching */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(245, 241, 234, 0.06) 0,
+      rgba(245, 241, 234, 0.06) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  /* Vertical text utility for ornament */
+  .vtext {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Underline-on-hover for inline links */
+  .ink-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+  .ink-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .ink-link:hover::after {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Marquee for the running stats band */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  /* Subtle ember pulse */
+  @keyframes ember-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .animate-ember {
+    animation: ember-pulse 3s ease-in-out infinite;
+  }
+}
